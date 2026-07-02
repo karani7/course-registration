@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Available Courses{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Available Courses</h1>
+  {% for c in courses %}
+    <div class="course-row">
+      <div>
+        <strong>{{ c.code }}</strong> — {{ c.title }}<br>
+        <span class="course-meta">
+          {{ c.credits }} credits ·
+          {% if c.seats_taken >= c.capacity %}
+            <span class="full">Full ({{ c.seats_taken }}/{{ c.capacity }})</span>
+          {% else %}
+            {{ c.capacity - c.seats_taken }} seats left ({{ c.seats_taken }}/{{ c.capacity }})
+          {% endif %}
+        </span>
+      </div>
+      {% if c.id in registered_ids %}
+        <span class="course-meta">✅ Registered</span>
+      {% elif c.seats_taken >= c.capacity %}
+        <button disabled>Full</button>
+      {% else %}
+        <form method="POST" action="{{ url_for('register_course', course_id=c.id) }}">
+          <button type="submit">Register</button>
+        </form>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No courses available yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

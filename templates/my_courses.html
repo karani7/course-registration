@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Courses{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>My Registered Courses</h1>
+  {% for c in courses %}
+    <div class="course-row">
+      <div>
+        <strong>{{ c.code }}</strong> — {{ c.title }}<br>
+        <span class="course-meta">{{ c.credits }} credits</span>
+      </div>
+      <form method="POST" action="{{ url_for('drop_course', course_id=c.id) }}">
+        <button type="submit" class="drop">Drop</button>
+      </form>
+    </div>
+  {% else %}
+    <p>You haven't registered for any courses yet. <a href="{{ url_for('courses') }}">Browse courses</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

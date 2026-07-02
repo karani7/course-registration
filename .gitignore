@@ -1,0 +1,6 @@
+venv/
+course/
+__pycache__/
+*.pyc
+*.db
+.env
